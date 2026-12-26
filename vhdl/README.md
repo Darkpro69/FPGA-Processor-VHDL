@@ -24,6 +24,6 @@ These are **new VHDL recreations** based on the COE328 Lab 6 report and earlier 
 - `Resetn` is asynchronous and active-low.
 - The unused `data_in` input is preserved for compatibility with the documented FSM interface.
 - The original lab integrated modules through Quartus block diagrams. The unified VHDL top-level is a **new reconstruction**, not a claim to reproduce those exact diagrams.
-- A new testbench is in [simulation/](../simulation/), but hardware validation and Quartus compilation remain outstanding.
+- No testbench is included. Hardware validation and a new Quartus compilation remain outstanding.
 
 No FPGA pin assignments or original Quartus project settings are included.
