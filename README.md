@@ -42,31 +42,19 @@ A **reconstructed implementation** of the simple general-purpose processor descr
 | S7 | `0100` | A OR B | A XNOR B |
 | S8 | `0080` | A XNOR B | Rotate B left by 3 bits |
 
-The lab report's example inputs were **A = 0x17** and **B = 0x06**. Corresponding expected results are included in the [testbench](simulation/tb_processor.vhd).
+The lab report's example inputs were **A = 0x17** and **B = 0x06**. The reconstructed ALU operations follow the expected results reported for those inputs.
 
 ## Repository contents
 
 - [VHDL source files](vhdl/) — register, FSM, decoder, ALU, display, and integrated top-level code.
-- [Simulation testbench](simulation/tb_processor.vhd) — new self-checking assertions based on the reported expected outputs.
 - [Images](images/) — a folder ready for actual Quartus screenshots, block diagrams, and waveform images.
 - **Lab report PDF** — original course document, for background. The report may contain identifying details; review before sharing it publicly.
 
-## Build and simulation
+## Opening the reconstructed source
 
-The following example uses **GHDL** from the repository root. In Quartus, add the VHDL files to a project in the same dependency order and use `FPGA_Processor` as the top-level entity.
+The `vhdl/` folder contains the recreated modules and integrated top-level entity `FPGA_Processor`. To work with them in Quartus, create a new project, add the VHDL files, and select the top-level entity.
 
-```bash
-ghdl -a --std=08 vhdl/Latch1.vhd vhdl/Latch2.vhd vhdl/FSM.vhd \
-  vhdl/decod3x8.vhd vhdl/decod4x16.vhd \
-  vhdl/ALU_1.vhd vhdl/ALU_2.vhd vhdl/ALU_3.vhd \
-  vhdl/sseg_hex.vhd vhdl/sseg_yesno.vhd vhdl/FPGA_Processor.vhd \
-  simulation/tb_processor.vhd
-
-ghdl -e --std=08 tb_processor
-ghdl -r --std=08 tb_processor --stop-time=150ns
-```
-
-The testbench checks all nine operation states for both ALU instruction sets, the FSM digit sequence, and the ALU_3 parity indicator. **These checks are supplied but have not yet been run in Quartus or on the real DE2 hardware.**
+**Verification status:** The source was reconstructed from the report; it has not been compiled or re-tested on the FPGA board in this repository. Screenshots from the original lab can be uploaded to the `images/` folder to document historical results.
 
 ## FPGA hardware considerations
 
