@@ -1,0 +1,16 @@
+db/
+incremental_db/
+output_files/
+simulation/modelsim/
+*.rpt
+*.summary
+*.sof
+*.pof
+*.smsg
+*.jdi
+*.qws
+*.qdf
+*.bak
+*.vcd
+*.ghw
+.DS_Store
