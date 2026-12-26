@@ -1,46 +1,79 @@
-# FPGA Processor in VHDL — COE328 Lab 6
+# 8-Bit FPGA Processor in VHDL — COE328 Lab 6
 
-An educational **8-bit processor design** developed for a digital systems laboratory using **VHDL** and **Intel Quartus**. The design combines operand registers, a control finite-state machine (FSM), a decoder, arithmetic/logic units (ALUs), and seven-segment output logic.
+A **reconstructed implementation** of the simple general-purpose processor described in my COE328 Digital Systems Lab 6 report. The processor has operand registers, a nine-state finite-state machine (FSM), a one-hot instruction decoder, three ALU variations, and seven-segment output logic.
+
+> **Important source provenance:** I no longer have the original final Quartus project files. The VHDL in this repository was **recreated from my lab report and earlier design discussions**. It follows the documented functions and expected results, but it is **not the original submitted source** and has not yet been compiled or verified on my FPGA board.
 
 ## Architecture
 
 ```text
-A[7:0] ──> Input register ──┐
-                             ├──> ALU ──> Result / sign ──> 7-segment display
-B[7:0] ──> Input register ──┘        ^
-                                    |
-Clock / Reset ──> FSM ──> Decoder ───┘
-                       (operation select)
+     A[7:0] --> Latch1 --+
+                         |
+                         +--> ALU_1 / ALU_2 / ALU_3 --> R2:R1 --> HEX1:HEX0
+                         |
+     B[7:0] --> Latch2 --+
+
+     Clock / Resetn --> FSM (S0 ... S8) --> 4-to-16 decoder --> OP
+                           |
+                      student digit --------> even/odd 'y' or 'n'
+                           |
+                      HEX2:HEX3 (digit/state)
 ```
 
-## Lab 6 features
+- **Input registers:** 8-bit, rising-edge capture, asynchronous active-low reset.
+- **FSM:** S0 through S8, wraps back to S0. Digits: 5, 0, 1, 3, 6, 0, 1, 3, 4.
+- **Decoder:** 4-to-16 one-hot, built from two 3-to-8 decoders; S0 selects `8000`, S8 selects `0080`.
+- **ALU_1:** original nine arithmetic/logic instructions.
+- **ALU_2:** modified nine-operation instruction set.
+- **ALU_3:** original ALU_1 instructions plus even/odd indication.
+- **Seven-segment:** active-low patterns suitable for DE2-style HEX displays.
 
-- **Two 8-bit registers:** store input operands with clock and reset control.
-- **Finite-state machine:** sequences the processor's control states.
-- **Decoder:** translates control state into the operation-selection signal.
-- **ALU_1:** arithmetic and bitwise operations.
-- **ALU_2:** modified operations such as bit manipulation, comparisons, and rotations.
-- **ALU_3:** extended control/output behaviour, including an even/odd digit indication.
-- **Seven-segment display logic:** converts processor results for the FPGA board's display.
+## Instruction sets
 
-## Project files
+| FSM state | OP (hex) | ALU_1 | ALU_2 |
+| --- | --- | --- | --- |
+| S0 | `8000` | A + B | Swap nibbles of A |
+| S1 | `4000` | A − B | A OR B |
+| S2 | `2000` | NOT A | B − 5 |
+| S3 | `1000` | A NAND B | NOT A |
+| S4 | `0800` | A NOR B | Reverse the bit order of A |
+| S5 | `0400` | A AND B | MAX(A, B) |
+| S6 | `0200` | A XOR B | A − B |
+| S7 | `0100` | A OR B | A XNOR B |
+| S8 | `0080` | A XNOR B | Rotate B left by 3 bits |
 
-- [VHDL source folder](vhdl/) — intended for the **original final** `.vhd` files used in Quartus.
-- [Images folder](images/) — for screenshots of block diagrams, simulation waveforms, and FPGA results.
+The lab report's example inputs were **A = 0x17** and **B = 0x06**. Corresponding expected results are included in the [testbench](simulation/tb_processor.vhd).
 
-**Source status:** The original final Quartus VHDL files are not uploaded here yet. This repository documents the design, but the report alone is not a substitute for the source code.
+## Repository contents
 
-## Tools
+- [VHDL source files](vhdl/) — register, FSM, decoder, ALU, display, and integrated top-level code.
+- [Simulation testbench](simulation/tb_processor.vhd) — new self-checking assertions based on the reported expected outputs.
+- [Images](images/) — a folder ready for actual Quartus screenshots, block diagrams, and waveform images.
+- **Lab report PDF** — original course document, for background. The report may contain identifying details; review before sharing it publicly.
 
-- VHDL
-- Intel Quartus / Quartus II
-- Functional waveform simulation
-- Altera DE2 FPGA development board (project hardware target)
+## Build and simulation
 
-## Verification
+The following example uses **GHDL** from the repository root. In Quartus, add the VHDL files to a project in the same dependency order and use `FPGA_Processor` as the top-level entity.
 
-The laboratory report describes functional simulations for the processor design and FPGA-board testing. The source files, testbench or waveform files, and reproducible compile instructions will be added when the final project folder is available.
+```bash
+ghdl -a --std=08 vhdl/Latch1.vhd vhdl/Latch2.vhd vhdl/FSM.vhd \
+  vhdl/decod3x8.vhd vhdl/decod4x16.vhd \
+  vhdl/ALU_1.vhd vhdl/ALU_2.vhd vhdl/ALU_3.vhd \
+  vhdl/sseg_hex.vhd vhdl/sseg_yesno.vhd vhdl/FPGA_Processor.vhd \
+  simulation/tb_processor.vhd
 
-## Portfolio note
+ghdl -e --std=08 tb_processor
+ghdl -r --std=08 tb_processor --stop-time=150ns
+```
 
-This was a **course laboratory project**, not an independent commercial CPU implementation. Documentation and source should distinguish individual contributions from collaborative coursework. Student IDs and other personal identifiers should be removed before publishing full reports or code comments.
+The testbench checks all nine operation states for both ALU instruction sets, the FSM digit sequence, and the ALU_3 parity indicator. **These checks are supplied but have not yet been run in Quartus or on the real DE2 hardware.**
+
+## FPGA hardware considerations
+
+The reconstructed top-level exposes inputs `A`, `B`, `Clock`, `Resetn`, `data_in`, `ALU_Mode`, and the active-low `HEX0..HEX5` outputs. Actual DE2 board deployment additionally requires device selection, correct I/O pin constraints, clock and key polarity checks, and a new Quartus `.qsf`. The original board pin settings and BDF diagrams are not available in this reconstruction.
+
+## Lessons learned
+
+I learned to reason about FSM sequencing, one-hot microcode, ALU operations, registered datapaths, and display interfaces; the reconstructed repository makes that architecture inspectable in source code.
+
+**Scope:** Educational course-related reconstruction; not a claim of an independently fabricated CPU or of fresh hardware verification. Credit should be given for any contributions from the original lab team.
