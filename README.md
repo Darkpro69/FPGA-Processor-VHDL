@@ -11,7 +11,7 @@ The processor uses **two input registers, a finite state machine (FSM), a 4-to-1
 
 I explored three variations: an initial ALU with arithmetic and logic operations; a modified ALU with bit manipulation and comparison functions; and an extension that detects whether a four-bit control digit is even or odd.
 
-This repository is a **course-based FPGA design project**. It contains **recovered authentic Quartus project files** in [`original-quartus/`](original-quartus/) as well as a separate, **later VHDL reconstruction** in [`vhdl/`](vhdl/) for concepts not fully represented by the recovered files. The uploaded Quartus ZIP did not include two externally referenced VHDL dependencies or the final separate ALU_2 and ALU_3 project files. The original laboratory report documents historical simulations and an FPGA demonstration; no fresh compile or hardware verification of the recovered/reconstructed sources is claimed.
+This repository is a **course-based FPGA design project**. It contains **recovered authentic Quartus project files** in [`original-quartus/`](original-quartus/) as well as a separate, **later VHDL reconstruction** in [`vhdl/`](vhdl/) for concepts not fully represented by the recovered files. The uploaded Quartus ZIP did not include two externally referenced VHDL dependencies or the final separate ALU_2 and ALU_3 project files. **The original Lab 6 design compiled successfully in Quartus, was demonstrated on the FPGA board, and earned a 100% grade.** The separately reconstructed VHDL examples in this repository have not been retested as a complete replacement project.
 
 ## 2. Processor architecture
 
@@ -193,7 +193,7 @@ Separating the display logic from the ALU made the system easier to modify witho
 
 ## 8. Simulation, verification, and hardware
 
-The original lab report documents checking component waveforms and processor operation in Quartus, along with an FPGA-board demonstration. The workflow involved:
+The completed lab was compiled successfully in Quartus, verified through functional simulation and demonstrated on the Altera DE2 FPGA board. The work received **100%**. The verification workflow involved:
 
 1. Testing register reset and rising-edge capture.
 2. Checking the decoder's one-hot control output for different selections.
@@ -206,7 +206,7 @@ The original lab report documents checking component waveforms and processor ope
 
 The original report contains historical screenshots and descriptions. The recovered ZIP contributes **authentic Quartus II source artifacts** (VHDL, block diagrams, symbol definitions, project settings, and waveforms), available in [`original-quartus/`](original-quartus/). Its project file selects `ALU_1` as the top-level entity, but the original `.qsf` references `fsm.vhd` and `decode.vhd` outside the ZIP. The separate `vhdl/` directory contains **later reconstructed examples**, including a unified `FPGA_Processor.vhd` top-level design. These reconstructed interfaces are not guaranteed to match the original Quartus project.
 
-**Verification limitation:** The reconstructed source has not yet been compiled in Quartus or independently tested on the FPGA hardware. The report's historical test results should not be interpreted as fresh validation of the recreated VHDL.
+**Verification distinction:** The **original lab design was compiled and tested successfully**. The separately reconstructed `vhdl/` examples are not identical to the original submission and have not been independently recompiled or retested here.
 
 ## 9. Challenges and lessons learned
 
@@ -229,9 +229,9 @@ The original report contains historical screenshots and descriptions. The recove
 
 ## 11. Project status
 
-**Course lab:** Design, waveform work, and board demonstration described in the original report.
+**Completed course lab:** Successful Quartus compilation, simulation, FPGA-board demonstration and **100% lab grade**.
 
-**GitHub source:** Original Quartus files from the uploaded ZIP are now included alongside the separately reconstructed VHDL. The original ZIP is missing externally referenced FSM and decoder sources and does not contain the final ALU_2/ALU_3 Quartus versions, so the recovered source is **not yet a fully repeatable build**. No fresh compile, board pin verification, or hardware retest has been performed.
+**GitHub files:** Authentic files from the successful lab are available in `original-quartus/` alongside separately reconstructed educational VHDL in `vhdl/`. **The lab itself worked**. To recompile *using only the uploaded ZIP*, a visitor would still need two externally referenced source files and the separate final ALU_2/ALU_3 files; these were not included in the uploaded archive. This is an archive-completeness limitation, **not a failure of the original design**.
 
 **Next documentation step:** Add my original Quartus screenshots to `images/` and embed them alongside the relevant explanations above.
 
