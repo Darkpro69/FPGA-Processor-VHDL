@@ -11,7 +11,7 @@ The processor uses **two input registers, a finite state machine (FSM), a 4-to-1
 
 I explored three variations: an initial ALU with arithmetic and logic operations; a modified ALU with bit manipulation and comparison functions; and an extension that detects whether a four-bit control digit is even or odd.
 
-This repository is a **course-based FPGA design project**. The VHDL source currently available here was **reconstructed later from my lab report and design discussions** because the original Quartus project was not available. It is not a copy of the originally submitted source code. The original laboratory report describes functional simulations and an FPGA demonstration; the reconstructed code has not yet been independently compiled or retested on the hardware.
+This repository is a **course-based FPGA design project**. It contains **recovered authentic Quartus project files** in [`original-quartus/`](original-quartus/) as well as a separate, **later VHDL reconstruction** in [`vhdl/`](vhdl/) for concepts not fully represented by the recovered files. The uploaded Quartus ZIP did not include two externally referenced VHDL dependencies or the final separate ALU_2 and ALU_3 project files. The original laboratory report documents historical simulations and an FPGA demonstration; no fresh compile or hardware verification of the recovered/reconstructed sources is claimed.
 
 ## 2. Processor architecture
 
@@ -204,7 +204,7 @@ The original lab report documents checking component waveforms and processor ope
 
 ### What the available files demonstrate
 
-The original report contains the historical screenshots and descriptions. The `vhdl/` directory contains a **later reconstruction** of the source modules, including a unified `FPGA_Processor.vhd` top level. That top level is an organizational reconstruction; it does not reproduce the original Quartus block-diagram files or board pin assignments.
+The original report contains historical screenshots and descriptions. The recovered ZIP contributes **authentic Quartus II source artifacts** (VHDL, block diagrams, symbol definitions, project settings, and waveforms), available in [`original-quartus/`](original-quartus/). Its project file selects `ALU_1` as the top-level entity, but the original `.qsf` references `fsm.vhd` and `decode.vhd` outside the ZIP. The separate `vhdl/` directory contains **later reconstructed examples**, including a unified `FPGA_Processor.vhd` top-level design. These reconstructed interfaces are not guaranteed to match the original Quartus project.
 
 **Verification limitation:** The reconstructed source has not yet been compiled in Quartus or independently tested on the FPGA hardware. The report's historical test results should not be interpreted as fresh validation of the recreated VHDL.
 
@@ -222,6 +222,7 @@ The original report contains the historical screenshots and descriptions. The `v
 
 | Path | Purpose |
 | --- | --- |
+| [`original-quartus/`](original-quartus/) | Recovered original Quartus II VHDL, project settings, block diagrams, symbols and waveform archives | 
 | [`vhdl/`](vhdl/) | Reconstructed VHDL: registers, FSM, decoders, three ALU versions, displays, top level |
 | [`images/`](images/) | Placeholder for original Quartus block-diagram and waveform screenshots |
 | [Original Lab 6 report](General%20Processing%20Unit%20FGPA%20Lab%20Report.pdf) | Historical course report |
@@ -230,8 +231,8 @@ The original report contains the historical screenshots and descriptions. The `v
 
 **Course lab:** Design, waveform work, and board demonstration described in the original report.
 
-**GitHub source:** Reconstructed VHDL aligned with the documented processor functionality. Original Quartus project files and pin assignments are unavailable, and this reconstruction remains unverified by a new compile or hardware test.
+**GitHub source:** Original Quartus files from the uploaded ZIP are now included alongside the separately reconstructed VHDL. The original ZIP is missing externally referenced FSM and decoder sources and does not contain the final ALU_2/ALU_3 Quartus versions, so the recovered source is **not yet a fully repeatable build**. No fresh compile, board pin verification, or hardware retest has been performed.
 
 **Next documentation step:** Add my original Quartus screenshots to `images/` and embed them alongside the relevant explanations above.
 
-*This was a collaborative educational lab. The recreated source and this explanation are for learning and portfolio documentation, not a claim that the original submitted files have been recovered.*
+*This was a collaborative educational lab. The original files and later reconstructed examples are presented separately and attributed accurately; the available archive is a partial recovery of the original Quartus project, not a complete repeatable submission.*
