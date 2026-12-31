@@ -29,11 +29,11 @@ Place the extracted files in the **same Quartus project directory** to preserve 
 
 ## Important limitations
 
-This is the authentic source material that was **present in the uploaded ZIP**, but it is **not a completely self-contained project**:
+**The original Lab 6 project compiled and operated successfully in Quartus, was demonstrated on the Altera DE2 FPGA board, and received a 100% lab grade.** The ZIP recovered for GitHub is not a fully self-contained copy of that successful project, because:
 
 1. The original `Lab6.qsf` refers to two VHDL source files located outside the ZIP: `../COE328LAB5/fsm.vhd` and `../Downloads/COE328LAB4/decode/decode.vhd`. They need to be recovered or recreated, and the paths updated, for a repeatable build.
 2. The project's selected top-level entity is **`ALU_1`**. The uploaded ZIP does **not** contain the final separate `ALU_2` or `ALU_3` Quartus projects or their actual source files.
 3. Compiled `db/`, `incremental_db/`, `output_files/` files, `.sof`, `.pof`, backup and lock files were deliberately omitted to keep this portfolio repository lightweight.
-4. The original code in this folder has **not** been freshly compiled or verified using this repository; the uploaded lab report describes the historical lab work, separately.
+4. The original lab was compiled and demonstrated successfully. No new compile has been performed directly from this GitHub archive; this does not change the confirmed outcome of the course lab.
 
 Do not combine the reconstructed `vhdl/` files with this original Quartus project and assume they are pin-for-pin or cycle-for-cycle equivalent. The control interfaces differ, including how the ALU interprets the 16-bit operation bus.
